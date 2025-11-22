@@ -84,9 +84,6 @@
       margin-top: 8px;
       font-weight: 500;
     }
-    .creator {
-      display: none;
-    }
     .topic-selector {
       background: rgba(255,255,255,0.03);
       border-radius: 24px;
@@ -151,6 +148,7 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+      max-height: 450px;
     }
     .chat-messages::-webkit-scrollbar { width: 6px; }
     .chat-messages::-webkit-scrollbar-track { background: transparent; }
@@ -332,7 +330,6 @@
         <h1>Startup Mentor AI</h1>
       </div>
       <p class="tagline">Your intelligent startup advisor, available 24/7</p>
-      
     </header>
 
     <div class="topic-selector">
@@ -381,17 +378,17 @@
     </div>
 
     <footer>
-      © 2025 Startup Mentor AI | Developed by <a href="#">Abhijit Aher</a>
+      © 2025 Startup Mentor AI | Developed by <a href="https://github.com/Ashuralieur" target="_blank">Ashuralieur</a>
     </footer>
   </div>
 
   <script>
     angular.module('mentorApp', ['ngSanitize'])
-    .controller('MentorController', ['$scope', '$http', '$sce', '$timeout', function($scope, $http, $sce, $timeout) {
+    .controller('MentorController', ['$scope', '$sce', '$timeout', function($scope, $sce, $timeout) {
       $scope.messages = [];
       $scope.userInput = '';
       $scope.isLoading = false;
-      $scope.selectedTopic = 'General';
+      $scope.selectedTopic = '🎯 General';
       
       $scope.topics = [
         '🎯 General', '💰 Fundraising', '🛠️ Product', '📢 Marketing', 
@@ -404,6 +401,62 @@
         "How should I approach investors?",
         "When is the right time to scale?"
       ];
+
+      var responses = {
+        validate: "Great question! Here's how to validate your startup idea:\n\n**1. Talk to potential customers** - Interview at least 20-30 people in your target market. Ask about their problems, not your solution.\n\n**2. Build an MVP** - Create the simplest version of your product to test core assumptions.\n\n**3. Pre-sell** - Try to get customers to pay before you build. If people won't pay, reconsider.\n\n**4. Landing page test** - Create a page explaining your idea and measure sign-ups.\n\n**5. Competitor analysis** - Study existing solutions and identify gaps you can fill.",
+        
+        cofounder: "Finding the right co-founder is crucial! Here's my advice:\n\n**1. Complementary skills** - If you're technical, find someone business-focused, and vice versa.\n\n**2. Where to look:**\n- LinkedIn and Twitter\n- Startup events and hackathons\n- Y Combinator's co-founder matching\n- Indie Hackers community\n\n**3. Test before committing** - Work on a small project together first.\n\n**4. Discuss tough topics early** - Equity split, roles, vision, and exit expectations.\n\n**5. Shared values matter more than shared interests.**",
+        
+        investor: "Here's how to approach investors effectively:\n\n**1. Build relationships early** - Connect before you need money. Share updates on your progress.\n\n**2. Perfect your pitch deck:**\n- Problem → Solution → Market size\n- Traction → Business model → Team\n- Ask → Use of funds\n\n**3. Know your numbers** - CAC, LTV, MRR, burn rate, runway.\n\n**4. Target the right investors** - Research their portfolio, stage focus, and thesis.\n\n**5. Practice your pitch** - You should be able to explain your startup in 30 seconds or 30 minutes.\n\n**6. Show traction** - Even small wins matter. Users, revenue, or partnerships.",
+        
+        scale: "Timing your scale is critical! Here are the signs you're ready:\n\n**Scale when you have:**\n✅ Product-market fit (users love it, retention is high)\n✅ Repeatable customer acquisition\n✅ Unit economics that work\n✅ A team that can handle growth\n\n**Don't scale if:**\n❌ You're still figuring out your product\n❌ Customer churn is high\n❌ You're losing money on each customer\n\n**How to scale:**\n1. Document all processes\n2. Hire ahead of growth\n3. Invest in infrastructure\n4. Keep culture strong",
+        
+        funding: "Let me break down startup funding for you:\n\n**Funding stages:**\n- **Pre-seed:** $50K-$500K (idea stage)\n- **Seed:** $500K-$2M (early traction)\n- **Series A:** $2M-$15M (proven model)\n- **Series B+:** $15M+ (scaling)\n\n**Funding sources:**\n💰 Bootstrapping - Self-fund initially\n👥 Friends & Family - Early believers\n😇 Angel investors - $25K-$500K checks\n🏢 VCs - Larger rounds, more expectations\n\n**Tips:**\n- Only raise what you need\n- Understand dilution\n- Choose investors who add value beyond money",
+        
+        product: "Building a great product requires focus:\n\n**Key principles:**\n\n**1. Solve one problem exceptionally well** - Don't try to do everything.\n\n**2. Talk to users constantly** - Weekly user interviews should be a habit.\n\n**3. Ship fast, iterate faster** - Launch early, learn from real usage.\n\n**4. Measure what matters:**\n- Retention > Acquisition\n- Engagement > Sign-ups\n- NPS and user feedback\n\n**5. Say no often** - Every feature has a cost. Prioritize ruthlessly.\n\n**6. Build for your best users** - Not every complaint needs a solution.",
+        
+        marketing: "Here's a marketing framework for startups:\n\n**Start with these:**\n\n**1. Content marketing** - Blog posts, guides, videos that help your audience.\n\n**2. Social media** - Pick 1-2 platforms where your users hang out.\n\n**3. SEO** - Long-term investment that pays dividends.\n\n**4. Community building** - Create a space for your users to connect.\n\n**Growth hacks:**\n🎁 Referral programs\n🤝 Partnerships\n📧 Email marketing\n🎯 Targeted ads (once you know what works)\n\n**Remember:** Marketing is about finding where your customers are and delivering value there.",
+        
+        team: "Building a great team is everything:\n\n**Hiring tips:**\n\n**1. Hire slow, fire fast** - Bad hires are expensive.\n\n**2. Look for:**\n- Passion for your mission\n- Self-starters who figure things out\n- Culture add, not just culture fit\n\n**3. First 10 hires matter most** - They set the culture.\n\n**4. Offer equity** - Attract people who believe in the vision.\n\n**Team management:**\n📋 Clear goals and expectations\n🔄 Regular 1-on-1s\n🎉 Celebrate wins\n📈 Growth opportunities\n\n**Remote tip:** Over-communicate and document everything.",
+        
+        legal: "Legal basics every founder should know:\n\n**Must-dos:**\n\n**1. Incorporate properly** - Delaware C-Corp is standard for VC-backed startups.\n\n**2. Founder agreements** - Document equity splits, vesting, roles.\n\n**3. Protect IP:**\n- Trademarks for brand\n- Patents if applicable\n- NDAs for sensitive info\n\n**4. Employee contracts** - Include IP assignment clauses.\n\n**5. Terms of Service & Privacy Policy** - Required for any product.\n\n**Get a lawyer for:**\n- Fundraising documents\n- Major partnerships\n- Complex situations\n\n**Tip:** Many law firms offer startup-friendly deferred payment plans.",
+        
+        finance: "Financial fundamentals for founders:\n\n**Key metrics to track:**\n📊 **MRR/ARR** - Monthly/Annual Recurring Revenue\n💸 **Burn rate** - Monthly spending\n🛤️ **Runway** - Months until money runs out\n📈 **CAC** - Cost to Acquire Customer\n💰 **LTV** - Lifetime Value of Customer\n\n**Rules of thumb:**\n- LTV should be 3x+ CAC\n- Keep 12-18 months runway\n- Know your break-even point\n\n**Tips:**\n1. Use accounting software from day 1\n2. Separate personal and business finances\n3. Track every expense\n4. Plan for taxes\n5. Build relationships with accountants early",
+        
+        growth: "Sustainable growth strategies:\n\n**Growth fundamentals:**\n\n**1. Nail retention first** - Leaky bucket = wasted effort.\n\n**2. Find your growth channel:**\n- Viral/word-of-mouth\n- Content/SEO\n- Paid acquisition\n- Sales\n- Partnerships\n\n**3. Double down on what works** - Don't spread too thin.\n\n**4. Build growth loops:**\n- User invites friend → Friend becomes user → Repeat\n- Content ranks → Traffic → Sign-ups → More content\n\n**Metrics:**\n📈 Week-over-week growth rate\n🔄 Viral coefficient\n⏱️ Time to value\n\n**Remember:** Sustainable growth > Hockey stick that crashes.",
+        
+        default: "That's a great question! Here's my general advice:\n\n**Key startup principles:**\n\n1. **Start with the problem** - Fall in love with the problem, not your solution.\n\n2. **Move fast** - Speed is your advantage over bigger companies.\n\n3. **Talk to customers** - They have all the answers.\n\n4. **Focus relentlessly** - Do one thing really well.\n\n5. **Build a great team** - You can't do it alone.\n\n6. **Stay lean** - Extend your runway, reduce risk.\n\n7. **Learn constantly** - Read, listen to podcasts, find mentors.\n\nWant me to dive deeper into any specific area? Try asking about fundraising, product development, marketing, team building, or growth strategies!"
+      };
+
+      function getResponse(question) {
+        var q = question.toLowerCase();
+        
+        if (q.includes('validate') || q.includes('idea') || q.includes('test')) {
+          return responses.validate;
+        } else if (q.includes('cofounder') || q.includes('co-founder') || q.includes('partner') || q.includes('find')) {
+          return responses.cofounder;
+        } else if (q.includes('investor') || q.includes('pitch') || q.includes('approach')) {
+          return responses.investor;
+        } else if (q.includes('scale') || q.includes('grow') || q.includes('expand')) {
+          return responses.scale;
+        } else if (q.includes('fund') || q.includes('raise') || q.includes('money') || q.includes('capital')) {
+          return responses.funding;
+        } else if (q.includes('product') || q.includes('build') || q.includes('develop') || q.includes('mvp')) {
+          return responses.product;
+        } else if (q.includes('market') || q.includes('promotion') || q.includes('advertis') || q.includes('customer')) {
+          return responses.marketing;
+        } else if (q.includes('team') || q.includes('hire') || q.includes('employee') || q.includes('culture')) {
+          return responses.team;
+        } else if (q.includes('legal') || q.includes('law') || q.includes('incorporat') || q.includes('contract')) {
+          return responses.legal;
+        } else if (q.includes('financ') || q.includes('account') || q.includes('revenue') || q.includes('profit') || q.includes('metric')) {
+          return responses.finance;
+        } else if (q.includes('growth') || q.includes('traction') || q.includes('user')) {
+          return responses.growth;
+        } else {
+          return responses.default;
+        }
+      }
 
       $scope.selectTopic = function(topic) {
         $scope.selectedTopic = topic;
@@ -444,44 +497,12 @@
         $scope.isLoading = true;
         $scope.scrollToBottom();
 
-        var topicClean = $scope.selectedTopic.replace(/[^\w\s]/g, '').trim();
-        var systemPrompt = "You are an experienced startup mentor with expertise in " + 
-          topicClean.toLowerCase() + 
-          ". Provide practical, actionable advice. Be concise but thorough. " +
-          "Use real-world examples when helpful. Keep responses focused and under 200 words unless more detail is needed.";
-
-        var conversationHistory = $scope.messages.map(function(m) {
-          return { role: m.role === 'bot' ? 'assistant' : 'user', content: m.content };
-        });
-
-        $http({
-          method: 'POST',
-          url: 'https://api.anthropic.com/v1/messages',
-          headers: { 'Content-Type': 'application/json' },
-          data: {
-            model: 'claude-sonnet-4-20250514',
-            max_tokens: 1000,
-            system: systemPrompt,
-            messages: conversationHistory
-          }
-        }).then(function(response) {
-          var reply = response.data.content
-            .filter(function(c) { return c.type === 'text'; })
-            .map(function(c) { return c.text; })
-            .join('\n');
-          
+        $timeout(function() {
+          var reply = getResponse(userMsg);
           $scope.messages.push({ role: 'bot', content: reply });
           $scope.isLoading = false;
           $scope.scrollToBottom();
-        }).catch(function(error) {
-          console.error('Error:', error);
-          $scope.messages.push({ 
-            role: 'bot', 
-            content: "I apologize, but I'm having trouble connecting right now. Please try again in a moment." 
-          });
-          $scope.isLoading = false;
-          $scope.scrollToBottom();
-        });
+        }, 1200);
       };
     }]);
   </script>
