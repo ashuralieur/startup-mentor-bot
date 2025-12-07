@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Startup Mentor Bot | By Abhijit Aher</title>
+  <title>AI Startup Mentor Bot | By Ashuralieur</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-sanitize/1.8.3/angular-sanitize.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -383,8 +384,9 @@
   </div>
 
   <script>
-    angular.module('mentorApp', ['ngSanitize'])
-    .controller('MentorController', ['$scope', '$sce', '$timeout', function($scope, $sce, $timeout) {
+    var app = angular.module('mentorApp', ['ngSanitize']);
+    
+    app.controller('MentorController', function($scope, $sce, $timeout) {
       $scope.messages = [];
       $scope.userInput = '';
       $scope.isLoading = false;
@@ -484,7 +486,9 @@
       $scope.scrollToBottom = function() {
         $timeout(function() {
           var el = document.getElementById('chatMessages');
-          el.scrollTop = el.scrollHeight;
+          if (el) {
+            el.scrollTop = el.scrollHeight;
+          }
         }, 100);
       };
 
@@ -504,8 +508,7 @@
           $scope.scrollToBottom();
         }, 1200);
       };
-    }]);
+    });
   </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-sanitize/1.8.3/angular-sanitize.min.js"></script>
 </body>
 </html>
